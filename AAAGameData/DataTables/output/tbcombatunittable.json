@@ -1,0 +1,38 @@
+[
+  {
+    "Id": 0,
+    "Prefab_Name": "MyPlayer",
+    "Attack_Radius": 10,
+    "Move_Speed": 10,
+    "Hp": 100,
+    "Damage": 2,
+    "Max_Attack_Count": 2
+  },
+  {
+    "Id": 1,
+    "Prefab_Name": "Enemy",
+    "Attack_Radius": 1.2,
+    "Move_Speed": 5,
+    "Hp": 1,
+    "Damage": 1,
+    "Max_Attack_Count": 1
+  },
+  {
+    "Id": 2,
+    "Prefab_Name": "EnemyLv2",
+    "Attack_Radius": 1.2,
+    "Move_Speed": 6,
+    "Hp": 3,
+    "Damage": 1,
+    "Max_Attack_Count": 1
+  },
+  {
+    "Id": 3,
+    "Prefab_Name": "EnemyLv3",
+    "Attack_Radius": 1.2,
+    "Move_Speed": 6,
+    "Hp": 5,
+    "Damage": 1,
+    "Max_Attack_Count": 1
+  }
+]

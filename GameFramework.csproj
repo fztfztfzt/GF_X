@@ -69,13 +69,11 @@
     <Compile Include="Assets\Plugins\UnityGameFramework\GameFramework\WebRequest\WebRequestManager.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\GameFramework\Resource\ResourceManager.ResourceLoader.AssetObject.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\GameFramework\Sound\ISoundHelper.cs" />
-    <Compile Include="Assets\Plugins\UnityGameFramework\GameFramework\DataTable\IDataTable.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\GameFramework\Setting\SettingManager.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\GameFramework\Download\DownloadManager.DownloadTask.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\GameFramework\Download\DownloadManager.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\GameFramework\Resource\ResourceUpdateSuccessEventArgs.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\GameFramework\Resource\LoadResourceStatus.cs" />
-    <Compile Include="Assets\Plugins\UnityGameFramework\GameFramework\DataTable\DataTableBase.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\GameFramework\Base\Variable\Variable.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\GameFramework\Network\AddressFamily.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\GameFramework\Base\DataProvider\ReadDataUpdateEventArgs.cs" />
@@ -199,7 +197,6 @@
     <Compile Include="Assets\Plugins\UnityGameFramework\GameFramework\Resource\CheckVersionListResult.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\GameFramework\UI\UIManager.UIFormInstanceObject.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\GameFramework\FileSystem\IFileSystemHelper.cs" />
-    <Compile Include="Assets\Plugins\UnityGameFramework\GameFramework\DataTable\IDataTableManager.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\GameFramework\Resource\ResourceManager.ResourceLoader.LoadResourceAgent.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\GameFramework\Event\IEventManager.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\GameFramework\Resource\LoadAssetFailureCallback.cs" />
@@ -281,7 +278,6 @@
     <Compile Include="Assets\Plugins\UnityGameFramework\GameFramework\Base\DataProvider\ReadDataSuccessEventArgs.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\GameFramework\Entity\IEntityGroup.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\GameFramework\Resource\LoadResourceAgentHelperReadBytesCompleteEventArgs.cs" />
-    <Compile Include="Assets\Plugins\UnityGameFramework\GameFramework\DataTable\IDataRow.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\GameFramework\Base\Log\GameFrameworkLogLevel.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\GameFramework\UI\UIManager.UIGroup.UIFormInfo.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\GameFramework\Resource\LoadResourceAgentHelperUpdateEventArgs.cs" />
@@ -335,7 +331,6 @@
     <Compile Include="Assets\Plugins\UnityGameFramework\GameFramework\Download\DownloadUpdateEventArgs.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\GameFramework\Resource\UpdateResourcesCompleteCallback.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\GameFramework\Config\IConfigHelper.cs" />
-    <Compile Include="Assets\Plugins\UnityGameFramework\GameFramework\DataTable\DataTableManager.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\GameFramework\DataNode\IDataNode.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\GameFramework\Resource\ResourceManager.ResourceName.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\GameFramework\Base\DataProvider\ReadDataDependencyAssetEventArgs.cs" />
@@ -372,7 +367,6 @@
     <Compile Include="Assets\Plugins\UnityGameFramework\GameFramework\Entity\IEntityManager.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\GameFramework\Resource\UnloadSceneSuccessCallback.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\GameFramework\Event\EventManager.cs" />
-    <Compile Include="Assets\Plugins\UnityGameFramework\GameFramework\DataTable\IDataTableHelper.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\GameFramework\Base\DataProvider\DataProviderCreator.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\GameFramework\Download\DownloadAgentHelperErrorEventArgs.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\GameFramework\Resource\ResourceManager.ResourceLoader.LoadDependencyAssetTask.cs" />
@@ -389,7 +383,6 @@
     <Compile Include="Assets\Plugins\UnityGameFramework\GameFramework\Network\NetworkManager.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\GameFramework\Resource\ResourceVerifyFailureEventArgs.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\GameFramework\Resource\UnloadSceneCallbacks.cs" />
-    <Compile Include="Assets\Plugins\UnityGameFramework\GameFramework\DataTable\DataTableManager.DataTable.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\GameFramework\Resource\LoadResourceAgentHelperErrorEventArgs.cs" />
   </ItemGroup>
   <ItemGroup>

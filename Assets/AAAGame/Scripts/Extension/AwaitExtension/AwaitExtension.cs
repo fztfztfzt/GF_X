@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
 using GameFramework;
-using GameFramework.DataTable;
 using GameFramework.Event;
 using GameFramework.Resource;
 using UnityEngine;
@@ -37,8 +36,8 @@ public static class AwaitExtension
         GFBuiltin.Event.Subscribe(UnloadSceneSuccessEventArgs.EventId, OnUnloadSceneSuccess);
         GFBuiltin.Event.Subscribe(UnloadSceneFailureEventArgs.EventId, OnUnloadSceneFailure);
 
-        GFBuiltin.Event.Subscribe(LoadDataTableSuccessEventArgs.EventId, OnLoadDataTableSuccess);
-        GFBuiltin.Event.Subscribe(LoadDataTableFailureEventArgs.EventId, OnLoadDataTableFailure);
+        //GFBuiltin.Event.Subscribe(LoadDataTableSuccessEventArgs.EventId, OnLoadDataTableSuccess);
+        //GFBuiltin.Event.Subscribe(LoadDataTableFailureEventArgs.EventId, OnLoadDataTableFailure);
 
         GFBuiltin.Event.Subscribe(WebRequestSuccessEventArgs.EventId, OnWebRequestSuccess);
         GFBuiltin.Event.Subscribe(WebRequestFailureEventArgs.EventId, OnWebRequestFailure);
@@ -92,54 +91,54 @@ public static class AwaitExtension
         return tcs.Task;
     }
 
-    /// <summary>
-    /// 加载数据表（可等待）
-    /// </summary>
-    public static async UniTask<IDataTable<T>> LoadDataTableAwait<T>(this DataTableComponent dataTableComponent, string dataTableName, bool useBytes, object userData = null) where T : IDataRow
-    {
-#if UNITY_EDITOR
-        TipsSubscribeEvent();
-#endif
-        IDataTable<T> dataTable = dataTableComponent.GetDataTable<T>();
-        if (dataTable != null)
-        {
-            return await UniTask.FromResult(dataTable);
-        }
+//    /// <summary>
+//    /// 加载数据表（可等待）
+//    /// </summary>
+//    public static async UniTask<IDataTable<T>> LoadDataTableAwait<T>(this DataTableComponent dataTableComponent, string dataTableName, bool useBytes, object userData = null) where T : IDataRow
+//    {
+//#if UNITY_EDITOR
+//        TipsSubscribeEvent();
+//#endif
+//        IDataTable<T> dataTable = dataTableComponent.GetDataTable<T>();
+//        if (dataTable != null)
+//        {
+//            return await UniTask.FromResult(dataTable);
+//        }
 
-        var loadTcs = new UniTaskCompletionSource<bool>();
-        dataTableComponent.LoadDataTable(dataTableName, useBytes, userData);
-        var dataTableAssetName = UtilityBuiltin.AssetsPath.GetDataTablePath(dataTableName, useBytes);
-        mDataTableTask.Add(dataTableAssetName, loadTcs);
-        bool isLoaded = await loadTcs.Task;
-        dataTable = isLoaded ? dataTableComponent.GetDataTable<T>() : null;
-        return await UniTask.FromResult(dataTable);
-    }
+//        var loadTcs = new UniTaskCompletionSource<bool>();
+//        dataTableComponent.LoadDataTable(dataTableName, useBytes, userData);
+//        var dataTableAssetName = UtilityBuiltin.AssetsPath.GetDataTablePath(dataTableName, useBytes);
+//        mDataTableTask.Add(dataTableAssetName, loadTcs);
+//        bool isLoaded = await loadTcs.Task;
+//        dataTable = isLoaded ? dataTableComponent.GetDataTable<T>() : null;
+//        return await UniTask.FromResult(dataTable);
+//    }
 
 
-    private static void OnLoadDataTableSuccess(object sender, GameEventArgs e)
-    {
-        var ne = (LoadDataTableSuccessEventArgs)e;
-        mDataTableTask.TryGetValue(ne.DataTableAssetName, out UniTaskCompletionSource<bool> tcs);
-        if (tcs != null)
-        {
-            Log.Info("Load data table '{0}' OK.", ne.DataTableAssetName);
-            tcs.TrySetResult(true);
-            mDataTableTask.Remove(ne.DataTableAssetName);
-        }
-    }
+//    private static void OnLoadDataTableSuccess(object sender, GameEventArgs e)
+//    {
+//        var ne = (LoadDataTableSuccessEventArgs)e;
+//        mDataTableTask.TryGetValue(ne.DataTableAssetName, out UniTaskCompletionSource<bool> tcs);
+//        if (tcs != null)
+//        {
+//            Log.Info("Load data table '{0}' OK.", ne.DataTableAssetName);
+//            tcs.TrySetResult(true);
+//            mDataTableTask.Remove(ne.DataTableAssetName);
+//        }
+//    }
 
-    private static void OnLoadDataTableFailure(object sender, GameEventArgs e)
-    {
-        var ne = (LoadDataTableFailureEventArgs)e;
-        mDataTableTask.TryGetValue(ne.DataTableAssetName, out UniTaskCompletionSource<bool> tcs);
-        if (tcs != null)
-        {
-            Log.Error("Can not load data table '{0}' from '{1}' with error message '{2}'.", ne.DataTableAssetName,
-                ne.DataTableAssetName, ne.ErrorMessage);
-            tcs.TrySetResult(false);
-            mDataTableTask.Remove(ne.DataTableAssetName);
-        }
-    }
+//    private static void OnLoadDataTableFailure(object sender, GameEventArgs e)
+//    {
+//        var ne = (LoadDataTableFailureEventArgs)e;
+//        mDataTableTask.TryGetValue(ne.DataTableAssetName, out UniTaskCompletionSource<bool> tcs);
+//        if (tcs != null)
+//        {
+//            Log.Error("Can not load data table '{0}' from '{1}' with error message '{2}'.", ne.DataTableAssetName,
+//                ne.DataTableAssetName, ne.ErrorMessage);
+//            tcs.TrySetResult(false);
+//            mDataTableTask.Remove(ne.DataTableAssetName);
+//        }
+//    }
     /// <summary>
     /// 打开界面（可等待）
     /// </summary>

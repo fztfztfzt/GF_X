@@ -1,0 +1,37 @@
+[
+  {
+    "ID": 1,
+    "Lv_Pfb_Name": "Lv_1",
+    "Init_Money": 200,
+    "Money_Color_Id": 1,
+    "Lv_Display_Name": "Level.DisplayName1"
+  },
+  {
+    "ID": 2,
+    "Lv_Pfb_Name": "Lv_1",
+    "Init_Money": 160,
+    "Money_Color_Id": 5,
+    "Lv_Display_Name": "Level.DisplayName2"
+  },
+  {
+    "ID": 3,
+    "Lv_Pfb_Name": "Lv_1",
+    "Init_Money": 315,
+    "Money_Color_Id": 6,
+    "Lv_Display_Name": "Level.DisplayName3"
+  },
+  {
+    "ID": 4,
+    "Lv_Pfb_Name": "Lv_1",
+    "Init_Money": 210,
+    "Money_Color_Id": 6,
+    "Lv_Display_Name": "Level.DisplayName4"
+  },
+  {
+    "ID": 5,
+    "Lv_Pfb_Name": "Lv_1",
+    "Init_Money": 315,
+    "Money_Color_Id": 3,
+    "Lv_Display_Name": "Level.DisplayName5"
+  }
+]

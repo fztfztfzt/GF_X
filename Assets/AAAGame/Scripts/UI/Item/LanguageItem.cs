@@ -1,6 +1,6 @@
 ﻿using System;
 using UnityEngine.UI;
-
+using cfg.Core;
 public partial class LanguageItem : UIItemBase
 {
     string m_LanguageKey;

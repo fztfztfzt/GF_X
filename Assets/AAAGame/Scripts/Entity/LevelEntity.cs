@@ -39,8 +39,8 @@ public class LevelEntity : EntityBase
         m_Enemies.Clear();
         CachedTransform.Find("EnemySpawnPoints").GetComponentsInChildren<Spawnner>(m_Spawnners);
 
-        var combatUnitTb = GF.DataTable.GetDataTable<CombatUnitTable>();
-        var playerRow = combatUnitTb.GetDataRow(0);
+        var combatUnitTb = GF.DataTables.TbCombatUnitTable;
+        var playerRow = combatUnitTb.Get(0);
         var playerParams = EntityParams.Create(playerSpawnPoint.position, playerSpawnPoint.eulerAngles);
         playerParams.Set(PlayerEntity.P_DataTableRow, playerRow);
         playerParams.Set<VarInt32>(PlayerEntity.P_CombatFlag, (int)CombatUnitEntity.CombatFlag.Player);

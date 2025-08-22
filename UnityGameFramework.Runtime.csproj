@@ -71,8 +71,6 @@
     <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Runtime\Debugger\DebuggerComponent.ScreenInformationWindow.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Runtime\UI\UIIntKey.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Runtime\FileSystem\FileSystemHelperBase.cs" />
-    <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Runtime\DataTable\LoadDataTableDependencyAssetEventArgs.cs" />
-    <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Runtime\DataTable\LoadDataTableSuccessEventArgs.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Runtime\Entity\DefaultEntityHelper.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Runtime\Debugger\DebuggerComponent.ProfilerInformationWindow.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Runtime\Scene\ActiveSceneChangedEventArgs.cs" />
@@ -166,7 +164,6 @@
     <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Runtime\Variable\VarDouble.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Runtime\Entity\ShowEntityDependencyAssetEventArgs.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Runtime\Debugger\DebuggerComponent.LogNode.cs" />
-    <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Runtime\DataTable\DefaultDataTableHelper.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Runtime\Entity\ShowEntityFailureEventArgs.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Runtime\Debugger\DebuggerComponent.SettingsWindow.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Runtime\Resource\ResourceUpdateChangedEventArgs.cs" />
@@ -176,7 +173,6 @@
     <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Runtime\Download\UnityWebRequestDownloadAgentHelper.DownloadHandler.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Runtime\UI\UIForm.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Runtime\Utility\DefaultJsonHelper.cs" />
-    <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Runtime\DataTable\DataRowBase.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Runtime\WebRequest\WebRequestSuccessEventArgs.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Runtime\UI\UIFormLogic.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Runtime\Scene\SceneComponent.cs" />
@@ -186,7 +182,6 @@
     <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Runtime\Variable\VarUnityObject.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Runtime\Procedure\ProcedureComponent.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Runtime\Debugger\DebuggerComponent.ReferencePoolInformationWindow.cs" />
-    <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Runtime\DataTable\DataTableComponent.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Runtime\Sound\SoundHelperBase.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Runtime\Scene\UnloadSceneFailureEventArgs.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Runtime\Debugger\DebuggerComponent.GraphicsInformationWindow.cs" />
@@ -198,7 +193,6 @@
     <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Runtime\UI\UIComponent.UIGroup.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Runtime\Variable\VarInt64.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Runtime\Debugger\DebuggerComponent.TimeInformationWindow.cs" />
-    <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Runtime\DataTable\DataTableHelperBase.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Runtime\Network\NetworkComponent.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Runtime\Resource\ReadWritePathType.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Runtime\Resource\ResourceUpdateAllCompleteEventArgs.cs" />
@@ -230,7 +224,6 @@
     <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Runtime\Config\LoadConfigFailureEventArgs.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Runtime\Resource\ResourceVerifyFailureEventArgs.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Runtime\Variable\VarSingle.cs" />
-    <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Runtime\DataTable\LoadDataTableFailureEventArgs.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Runtime\Scene\LoadSceneFailureEventArgs.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Runtime\Sound\SoundComponent.SoundGroup.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Runtime\Resource\ResourceUpdateSuccessEventArgs.cs" />
@@ -246,7 +239,6 @@
     <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Runtime\Sound\SoundGroupHelperBase.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Runtime\Debugger\DebuggerComponent.InputLocationInformationWindow.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Runtime\Variable\VarGameObject.cs" />
-    <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Runtime\DataTable\LoadDataTableUpdateEventArgs.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Runtime\UI\DefaultUIFormHelper.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Runtime\Setting\DefaultSetting.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Runtime\Network\NetworkCustomErrorEventArgs.cs" />

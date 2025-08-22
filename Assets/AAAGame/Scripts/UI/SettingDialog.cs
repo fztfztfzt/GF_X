@@ -85,8 +85,8 @@ public partial class SettingDialog : UIFormBase
     private void RefreshLanguage()
     {
         var curLang = GF.Setting.GetLanguage();
-        var langTb = GF.DataTable.GetDataTable<LanguagesTable>();
-        var langRow = langTb.GetDataRow(row => row.LanguageKey == curLang.ToString());
+        var langTb = GF.DataTables.TbLanguagesTable;
+        var langRow = langTb.DataList.Find(row => row.LanguageKey == curLang.ToString());
         varIconFlag.SetSprite(langRow.LanguageIcon);
         varLanguageName.text = langRow.LanguageDisplay;
     }

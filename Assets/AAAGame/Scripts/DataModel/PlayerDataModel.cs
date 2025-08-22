@@ -56,8 +56,8 @@ public class PlayerDataModel : DataModelStorageBase
         get => GetData(PlayerDataType.LevelId);
         set
         {
-            var lvTb = GF.DataTable.GetDataTable<LevelTable>();
-            int nextLvId = Const.RepeatLevel ? value : Mathf.Clamp(value, lvTb.MinIdDataRow.Id, lvTb.MaxIdDataRow.Id);
+            var lvTb = GF.DataTables.TbLevelTable.DataList;
+            int nextLvId = Const.RepeatLevel ? value : Mathf.Clamp(value, lvTb[0].ID, lvTb[lvTb.Count-1].ID);
             SetData(PlayerDataType.LevelId, nextLvId);
         }
     }

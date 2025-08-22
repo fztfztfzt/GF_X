@@ -1,0 +1,58 @@
+[
+  {
+    "ID": 1,
+    "Name": "Default",
+    "Release_Interval": 60,
+    "Capacity": 60,
+    "Expire_Time": 60,
+    "Priority": 0
+  },
+  {
+    "ID": 2,
+    "Name": "Player",
+    "Release_Interval": 60,
+    "Capacity": 60,
+    "Expire_Time": 60,
+    "Priority": 0
+  },
+  {
+    "ID": 3,
+    "Name": "Effect",
+    "Release_Interval": 10,
+    "Capacity": 200,
+    "Expire_Time": 30,
+    "Priority": 0
+  },
+  {
+    "ID": 4,
+    "Name": "Item",
+    "Release_Interval": 60,
+    "Capacity": 60,
+    "Expire_Time": 60,
+    "Priority": 0
+  },
+  {
+    "ID": 5,
+    "Name": "Level",
+    "Release_Interval": 60,
+    "Capacity": 1,
+    "Expire_Time": 60,
+    "Priority": 0
+  },
+  {
+    "ID": 6,
+    "Name": "Bullet",
+    "Release_Interval": 60,
+    "Capacity": 60,
+    "Expire_Time": 60,
+    "Priority": 0
+  },
+  {
+    "ID": 7,
+    "Name": "Unrecycle",
+    "Release_Interval": 60,
+    "Capacity": 0,
+    "Expire_Time": 60,
+    "Priority": 0
+  }
+]

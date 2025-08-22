@@ -175,23 +175,23 @@ public static class UIExtension
     /// <returns></returns>
     public static int OpenUIForm(this UIComponent uiCom, UIViews viewId, UIParams parms = null)
     {
-        var uiTb = GF.DataTable.GetDataTable<UITable>();
-        var uiGroupTb = GF.DataTable.GetDataTable<UIGroupTable>();
+        var uiTb = GF.DataTables.TbUITable;
+        var uiGroupTb = GF.DataTables.TbUIGroupTable;
         int uiId = (int)viewId;
-        if (!uiTb.HasDataRow(uiId))
+        var uiRow = uiTb.Get(uiId);
+        if (uiRow == null)
         {
             Log.Error("UITable表不存在id:{0}", uiId);
             if (parms != null) GF.VariablePool.ClearVariables(parms.Id);
             return -1;
         }
-        var uiRow = uiTb.GetDataRow(uiId);
-        if (!uiGroupTb.HasDataRow(uiRow.UIGroupId))
+        var uiGroupRow = uiGroupTb.Get(uiRow.UIGroupId);
+        if (uiGroupRow == null)
         {
             Log.Error("UIGroupTable表不存在id:{0}", uiId);
             if (parms != null) GF.VariablePool.ClearVariables(parms.Id);
             return -1;
         }
-        var uiGroupRow = uiGroupTb.GetDataRow(uiRow.UIGroupId);
         string uiName = UtilityBuiltin.AssetsPath.GetUIFormPath(uiRow.UIPrefab);
         if (uiCom.IsLoadingUIForm(uiName))
         {
@@ -282,18 +282,19 @@ public static class UIExtension
     /// <returns></returns>
     public static string GetUIFormAssetName(this UIComponent uiCom, UIViews view)
     {
-        if (GF.DataTable == null || !GF.DataTable.HasDataTable<UITable>())
+        if (GF.DataTables == null || GF.DataTables.TbUITable == null)
         {
             Log.Warning("GetUIFormAssetName is empty.");
             return string.Empty;
         }
 
-        var uiTb = GF.DataTable.GetDataTable<UITable>();
-        if (!uiTb.HasDataRow((int)view))
+        var uiTb = GF.DataTables.TbUITable;
+        var uiData = uiTb.Get((int)view);
+        if (uiData == null)
         {
             return string.Empty;
         }
-        string uiName = UtilityBuiltin.AssetsPath.GetUIFormPath(uiTb.GetDataRow((int)view).UIPrefab);
+        string uiName = UtilityBuiltin.AssetsPath.GetUIFormPath(uiData.UIPrefab);
         return uiName;
     }
     /// <summary>

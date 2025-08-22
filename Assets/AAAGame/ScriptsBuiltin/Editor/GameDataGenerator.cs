@@ -1,9 +1,8 @@
 ﻿using GameFramework;
-using GameFramework.DataTable;
-using GameFramework.Editor.DataTableTools;
 using OfficeOpenXml;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -11,6 +10,7 @@ using System.Text.RegularExpressions;
 using UnityEditor;
 using UnityEngine;
 using UnityGameFramework.Runtime;
+using Debug = UnityEngine.Debug;
 namespace UGF.EditorTools
 {
     [Flags]
@@ -36,9 +36,7 @@ namespace UGF.EditorTools
         {
             RefreshAllDataTable();
             RefreshAllConfig();
-            RefreshAllLanguage();
             GenerateUIFormNamesScript();
-            GenerateGroupEnumScript();
             AssetDatabase.Refresh();
         }
         public static bool CreateGameConfigExcel(string excelPath)
@@ -75,171 +73,7 @@ namespace UGF.EditorTools
             }
 
         }
-        public static bool CreateDataTableExcel(string excelPath)
-        {
-            if (File.Exists(excelPath))
-            {
-                Debug.LogWarning($"创建数据表失败! 文件已存在:{excelPath}");
-                return false;
-            }
-            try
-            {
-                var excelDir = Path.GetDirectoryName(excelPath);
-                if (!Directory.Exists(excelDir))
-                {
-                    Directory.CreateDirectory(excelDir);
-                }
-                using (var excel = new ExcelPackage(excelPath))
-                {
-                    var sheet = excel.Workbook.Worksheets.Add("Sheet 1");
-                    sheet.SetValue(1, 1, "#");
-                    sheet.SetValue(1, 2, Path.GetFileNameWithoutExtension(excelPath));
-                    sheet.SetValue(2, 1, "#");
-                    sheet.SetValue(2, 2, "ID");
-                    sheet.SetValue(3, 1, "#");
-                    sheet.SetValue(3, 2, "int");
-                    sheet.SetValue(4, 1, "#");
-                    sheet.SetValue(4, 3, "备注");
-                    sheet.SetValue(4, 4, "请添加字段, 字段名首字母大写");
-                    if (m_DataTableVarTypes == null)
-                    {
-                        m_DataTableVarTypes = ScanVariableTypes();
-                    }
-                    if (m_DataTableVarTypes != null)
-                    {
-                        var listValidation = sheet.DataValidations.AddListValidation("D3:Z3");
-                        listValidation.AllowBlank = false;
-                        listValidation.Formula.Values.Clear();
-                        //listValidation.ShowErrorMessage = true;
-                        //listValidation.ShowInputMessage = true;
-                        foreach (var typeName in m_DataTableVarTypes)
-                        {
-                            listValidation.Formula.Values.Add(typeName.Value);
-                        }
-                    }
-                    var i18nValidation = sheet.DataValidations.AddListValidation("D1:Z1");
-                    i18nValidation.AllowBlank = true;
-                    i18nValidation.Formula.Values.Clear();
-                    i18nValidation.Formula.Values.Add(LocalizationTextScanner.EXCEL_I18N_TAG);
-                    excel.Save();
-                }
-                return true;
-            }
-            catch (Exception emsg)
-            {
-                Debug.LogError($"创建Excel:{excelPath}失败! Error:{emsg}");
-                return false;
-            }
-
-        }
-        private static List<KeyValuePair<int, string>> ScanVariableTypes()
-        {
-            List<KeyValuePair<int, string>> types = new List<KeyValuePair<int, string>>();
-            var nestedTypes = typeof(GameFramework.Editor.DataTableTools.DataTableProcessor).GetNestedTypes(System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance);
-            foreach (var item in nestedTypes)
-            {
-                if (item.IsClass && item.BaseType.IsGenericType && item.BaseType.Name.CompareTo("GenericDataProcessor`1") == 0)
-                {
-                    var itemObj = Activator.CreateInstance(item);
-                    var itemType = itemObj.GetType();
-                    string typeName = itemType.GetProperty("LanguageKeyword").GetValue(itemObj) as string;
-                    int priority = (int)itemType.GetProperty("ShowOrder").GetValue(itemObj);
-                    types.Add(KeyValuePair.Create<int, string>(priority, typeName));
-                }
-            }
-            types.Sort((itmA, itmB) => itmA.Key.CompareTo(itmB.Key));
-
-            int totalLength = 0;
-            int cutIndex = -1;
-            for (int i = 0; i < types.Count; i++)
-            {
-                var item = types[i].Value;
-                totalLength += item.Length;
-                if (totalLength + i + 1 >= MAX_CHAR_LENGTH) break;
-                cutIndex = i;
-            }
-            if (cutIndex < 0) return null;
-            for (int i = types.Count - 1; i > cutIndex; i--) types.RemoveAt(i);
-            return types;
-        }
-        /// <summary>
-        /// 生成Entity,Sound,UI枚举脚本
-        /// </summary>
-        public static void GenerateGroupEnumScript()
-        {
-            var excelDir = ConstEditor.DataTableExcelPath;
-            if (!Directory.Exists(excelDir))
-            {
-                Debug.LogErrorFormat("Excel DataTable directory is not exists:{0}", excelDir);
-                return;
-            }
-            string[] groupExcels = { ConstEditor.EntityGroupTableExcel, ConstEditor.UIGroupTableExcel, ConstEditor.SoundGroupTableExcel };
-            StringBuilder sBuilder = new StringBuilder();
-            sBuilder.AppendLine("//此代码由工具自动生成, 请勿手动修改");
-            sBuilder.AppendLine("public static partial class Const");
-            sBuilder.AppendLine("{");
-            foreach (var excel in groupExcels)
-            {
-                var excelFileName = UtilityBuiltin.AssetsPath.GetCombinePath(excelDir, excel);
-                if (!File.Exists(excelFileName))
-                {
-                    Debug.LogErrorFormat("Excel is not exists:{0}", excelFileName);
-                    return;
-                }
-                var excelPackage = new ExcelPackage(excelFileName);
-                var excelSheet = excelPackage.Workbook.Worksheets[0];
-                List<string> groupList = new List<string>();
-                for (int rowIndex = excelSheet.Dimension.Start.Row; rowIndex <= excelSheet.Dimension.End.Row; rowIndex++)
-                {
-                    var rowStr = excelSheet.GetValue(rowIndex, 1);
-                    if (rowStr != null && rowStr.ToString().StartsWith("#"))
-                    {
-                        continue;
-                    }
-                    var groupName = excelSheet.GetValue(rowIndex, 4).ToString();
-                    if (!groupList.Contains(groupName)) groupList.Add(groupName);
-                }
-                excelSheet.Dispose();
-                excelPackage.Dispose();
-
-                string className = Path.GetFileNameWithoutExtension(excelFileName);
-                string endWithStr = "Table";
-                if (className.EndsWith(endWithStr))
-                {
-                    className = className.Substring(0, className.Length - endWithStr.Length);
-                }
-                sBuilder.AppendLine("#if "+ HybridCLRExtensionTool.ENABLE_OBFUZ);
-                sBuilder.AppendLine("\t[Obfuz.ObfuzIgnore]");
-                sBuilder.AppendLine("#endif");
-                sBuilder.AppendLine(Utility.Text.Format("\tpublic enum {0}", className));
-                sBuilder.AppendLine("\t{");
-                for (int i = 0; i < groupList.Count; i++)
-                {
-                    if (i < groupList.Count - 1)
-                    {
-                        sBuilder.AppendLine(Utility.Text.Format("\t\t{0},", groupList[i]));
-                    }
-                    else
-                    {
-                        sBuilder.AppendLine(Utility.Text.Format("\t\t{0}", groupList[i]));
-                    }
-                }
-                sBuilder.AppendLine("\t}");
-            }
-            sBuilder.AppendLine("}");
-
-            var outFileName = ConstEditor.ConstGroupScriptFileFullName;
-            try
-            {
-                File.WriteAllText(outFileName, sBuilder.ToString());
-                Debug.LogFormat("------------------成功生成Group文件:{0}---------------", outFileName);
-            }
-            catch (Exception e)
-            {
-                Debug.LogErrorFormat("Group文件生成失败:{0}", e.Message);
-                throw;
-            }
-        }
+       
         /// <summary>
         /// 生成UI界面枚举类型
         /// </summary>
@@ -263,7 +97,7 @@ namespace UGF.EditorTools
             for (int rowIndex = excelSheet.Dimension.Start.Row; rowIndex <= excelSheet.Dimension.End.Row; rowIndex++)
             {
                 var rowStr = excelSheet.GetValue(rowIndex, 1);
-                if (rowStr != null && rowStr.ToString().StartsWith("#"))
+                if (rowStr != null && rowStr.ToString().StartsWith("##"))
                 {
                     continue;
                 }
@@ -429,36 +263,6 @@ namespace UGF.EditorTools
             }
             return result;
         }
-        /// <summary>
-        /// 从多语言Excel文件导出数据到工程
-        /// </summary>
-        /// <param name="files"></param>
-        public static void RefreshAllLanguage(IList<string> files = null)
-        {
-            IList<string> excelFiles;
-            if (files == null)
-            {
-                excelFiles = GetAllGameDataExcels(GameDataType.Language, GameDataExcelFileType.MainFile | GameDataExcelFileType.ABTestFile);
-            }
-            else
-            {
-                excelFiles = GetGameDataExcelWithABFiles(GameDataType.Language, files);
-            }
-            var appConfig = AppConfigs.GetInstanceEditor();
-            int totalExcelCount = excelFiles.Count;
-            for (int i = 0; i < totalExcelCount; i++)
-            {
-                var excelFileName = excelFiles[i];
-                string outputFileName = GetGameDataExcelOutputFile(GameDataType.Language, excelFileName);
-                EditorUtility.DisplayProgressBar($"导出Language:({i}/{totalExcelCount})", $"{excelFileName} -> {outputFileName}", i / (float)totalExcelCount);
-                if (ExportLanguageExcel(excelFileName, outputFileName, appConfig.LoadFromBytes))
-                {
-                    GF.Log($"Language导出成功:{outputFileName}");
-                }
-            }
-            EditorUtility.ClearProgressBar();
-            AssetDatabase.Refresh();
-        }
         //[MenuItem("Game Framework/GameTools/Refresh All GameConfigs")]
         public static void RefreshAllConfig(IList<string> files = null)
         {
@@ -496,76 +300,48 @@ namespace UGF.EditorTools
 
         public static void RefreshAllDataTable(IList<string> fullPathFiles = null)
         {
-            var appConfig = AppConfigs.GetInstanceEditor();
-            IList<string> excelFiles;
-            if (fullPathFiles == null)
-            {
-                excelFiles = GetAllGameDataExcels(GameDataType.DataTable, GameDataExcelFileType.MainFile | GameDataExcelFileType.ABTestFile);
-            }
-            else
-            {
-                excelFiles = GetGameDataExcelWithABFiles(GameDataType.DataTable, fullPathFiles);
-            }
-            int totalExcelCount = excelFiles.Count;
-            for (int i = 0; i < totalExcelCount; i++)
-            {
-                var excelFileName = excelFiles[i];
-                string outputPath = GetGameDataExcelOutputFile(GameDataType.DataTable, excelFileName);
-                EditorUtility.DisplayProgressBar($"导出DataTable:({i}/{totalExcelCount})", $"{excelFileName} -> {outputPath}", i / (float)totalExcelCount);
-                try
-                {
-                    if (Excel2TxtFile(excelFileName, outputPath))
-                    {
-                        GF.Log($"导出DataTable成功:{excelFileName} -> {outputPath}");
-                        if (appConfig.LoadFromBytes)
-                        {
-                            DataTableProcessor dataTableProcessor = DataTableGenerator.CreateDataTableProcessor(outputPath);
-                            if (!DataTableGenerator.CheckRawData(dataTableProcessor, outputPath))
-                            {
-                                Debug.LogError(Utility.Text.Format("Check raw data failure. DataTable file='{0}'", outputPath));
-                                EditorUtility.ClearProgressBar();
-                                break;
-                            }
-                            DataTableGenerator.GenerateDataFile(dataTableProcessor, outputPath);
-                        }
-                    }
-                }
-                catch (System.Exception e)
-                {
-                    Debug.LogErrorFormat("Excel -> DataTable:{0}", e.Message);
-                    EditorUtility.ClearProgressBar();
-                    break;
-                }
-            }
-            AssetDatabase.Refresh();
-            EditorUtility.ClearProgressBar();
-            //生成数据表代码
-            int dataTbCount = appConfig.DataTables.Length;
-
-            string outputDir = GetGameDataExcelOutputDir(GameDataType.DataTable);
-            string outputExtension = GetGameDataExcelOutputFileExtension(GameDataType.DataTable);
-            for (int i = 0; i < dataTbCount; i++)
-            {
-                var dataTableName = appConfig.DataTables[i];
-                string tbTxtFile = UtilityBuiltin.AssetsPath.GetCombinePath(outputDir, dataTableName + outputExtension);
-                EditorUtility.DisplayProgressBar($"进度:({i}/{dataTbCount})", $"生成DataTable代码:{dataTableName}", i / (float)dataTbCount);
-                if (!File.Exists(tbTxtFile))
-                {
-                    Debug.LogWarning($"生成DataTable代码失败! {dataTableName}文件不存在:{tbTxtFile}");
-                    continue;
-                }
-                DataTableProcessor dataTableProcessor = DataTableGenerator.CreateDataTableProcessor(tbTxtFile);
-                if (!DataTableGenerator.CheckRawData(dataTableProcessor, tbTxtFile))
-                {
-                    Debug.LogError(Utility.Text.Format("Check raw data failure. DataTableName='{0}'", dataTableName));
-                    break;
-                }
-
-                DataTableGenerator.GenerateCodeFile(dataTableProcessor, tbTxtFile);
-            }
+            RunBatFile(GetGameDataBatPath());
             EditorUtility.ClearProgressBar();
             AssetDatabase.Refresh();
         }
+
+        private  static void RunBatFile(string batFilePath)
+        {
+            // 检查文件是否存在
+            if (!File.Exists(batFilePath))
+            {
+                GF.LogError("BAT file not found: " + batFilePath);
+                return;
+            }
+
+            try
+            {
+                // 创建进程信息
+                ProcessStartInfo processInfo = new ProcessStartInfo();
+                processInfo.FileName = batFilePath;
+                processInfo.WorkingDirectory = Path.GetDirectoryName(batFilePath);
+                processInfo.UseShellExecute = false;
+                processInfo.RedirectStandardOutput = true;
+                processInfo.RedirectStandardError = true;
+                processInfo.CreateNoWindow = true; // 不在编辑器外显示命令窗口
+
+                // 启动进程
+                Process process = new Process();
+                process.StartInfo = processInfo;
+                process.Start();
+                process.BeginOutputReadLine();
+                process.BeginErrorReadLine();
+                process.WaitForExit();
+
+                GF.Log("BAT script executed successfully");
+            }
+            catch (System.Exception ex)
+            {
+                GF.LogError("Error running BAT script: " + ex.Message);
+            }
+        }
+        private const string CommentLineSeparator = "#";
+        private static readonly char[] DataSplitSeparators = new char[] { '\t' };
 
         private static bool ExportConfig2BytesFile(string configFile)
         {
@@ -582,8 +358,8 @@ namespace UGF.EditorTools
                     string line;
                     while ((line = reader.ReadLine()) != null)
                     {
-                        if (string.IsNullOrWhiteSpace(line) || line.StartsWith(DataTableProcessor.CommentLineSeparator)) continue;
-                        var keyValues = line.Split(DataTableProcessor.DataSplitSeparators, StringSplitOptions.None);
+                        if (string.IsNullOrWhiteSpace(line) || line.StartsWith(CommentLineSeparator)) continue;
+                        var keyValues = line.Split(DataSplitSeparators, StringSplitOptions.None);
                         if (keyValues.Length != 4)
                         {
                             Log.Error("Can not parse config line string '{0}' which column count is invalid.", line);
@@ -677,7 +453,12 @@ namespace UGF.EditorTools
             string extensionName = GetGameDataExcelOutputFileExtension(tp);
             return UtilityBuiltin.AssetsPath.GetCombinePath(GetGameDataExcelOutputDir(tp), excelRelativePath + extensionName);
         }
+        public static string GetGameDataBatPath()
+        {
+            var excelRelativePath = GameDataGenerator.GetGameDataExcelDir(GameDataType.DataTable);
 
+            return UtilityBuiltin.AssetsPath.GetCombinePath(excelRelativePath,"..","gen.bat");
+        }
         private static string GetGameDataExcelOutputFileExtension(GameDataType tp)
         {
             string extensionName = "";

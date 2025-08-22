@@ -77,20 +77,8 @@ namespace UGF.EditorTools
             {
                 var changedFiles = GetMainExcelFiles(GameDataType.DataTable, appConfigs.DataTables, tableFileChangedList);
                 GameDataGenerator.RefreshAllDataTable(changedFiles);
-                if (changedFiles.Contains(ConstEditor.UITableExcelFullPath))
                 {
-                    GameDataGenerator.GenerateUIFormNamesScript();
-                }
-                if (changedFiles.Contains(ConstEditor.EntityGroupTableExcelFullPath) ||
-                        changedFiles.Contains(ConstEditor.SoundGroupTableExcelFullPath) ||
-                        changedFiles.Contains(ConstEditor.UIGroupTableExcelFullPath) ||
-                        changedFiles.Contains(ConstEditor.EntityGroupTableExcelFullPath))
-                {
-                    GameDataGenerator.GenerateGroupEnumScript();
-                }
-                foreach (var item in changedFiles)
-                {
-                    GFBuiltin.Log($"-----------------自动刷新DataTable:{item}-----------------");
+                    GFBuiltin.Log($"-----------------自动刷新DataTable-----------------");
                 }
                 tableFileChangedList.Clear();
             }
@@ -103,16 +91,6 @@ namespace UGF.EditorTools
                     GFBuiltin.Log($"-----------------自动刷新Config:{item}-----------------");
                 }
                 configFileChangedList.Clear();
-            }
-            if (languageFileChangedList.Count > 0)
-            {
-                var changedFiles = GetMainExcelFiles(GameDataType.Language, appConfigs.Languages, languageFileChangedList);
-                GameDataGenerator.RefreshAllLanguage(changedFiles);
-                foreach (var item in changedFiles)
-                {
-                    GFBuiltin.Log($"-----------------自动刷新Language:{item}-----------------");
-                }
-                languageFileChangedList.Clear();
             }
         }
         /// <summary>

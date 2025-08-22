@@ -1,0 +1,82 @@
+[
+  {
+    "Id": 1,
+    "Sort_Order": 1,
+    "UI_Prefab": "MenuUIForm",
+    "Pause_Covered_UI": true,
+    "UIGroupId": 1,
+    "Escape_Close": false
+  },
+  {
+    "Id": 2,
+    "Sort_Order": 1,
+    "UI_Prefab": "GameUIForm",
+    "Pause_Covered_UI": true,
+    "UIGroupId": 1,
+    "Escape_Close": false
+  },
+  {
+    "Id": 3,
+    "Sort_Order": 1,
+    "UI_Prefab": "GameOverUIForm",
+    "Pause_Covered_UI": true,
+    "UIGroupId": 1,
+    "Escape_Close": false
+  },
+  {
+    "Id": 4,
+    "Sort_Order": 2,
+    "UI_Prefab": "Topbar",
+    "Pause_Covered_UI": false,
+    "UIGroupId": 1,
+    "Escape_Close": false
+  },
+  {
+    "Id": 5,
+    "Sort_Order": 1,
+    "UI_Prefab": "SettingDialog",
+    "Pause_Covered_UI": true,
+    "UIGroupId": 2,
+    "Escape_Close": true
+  },
+  {
+    "Id": 6,
+    "Sort_Order": 2,
+    "UI_Prefab": "RatingDialog",
+    "Pause_Covered_UI": true,
+    "UIGroupId": 2,
+    "Escape_Close": true
+  },
+  {
+    "Id": 7,
+    "Sort_Order": 2,
+    "UI_Prefab": "TermsOfServiceDialog",
+    "Pause_Covered_UI": true,
+    "UIGroupId": 2,
+    "Escape_Close": true
+  },
+  {
+    "Id": 8,
+    "Sort_Order": 3,
+    "UI_Prefab": "CommonDialog",
+    "Pause_Covered_UI": true,
+    "UIGroupId": 2,
+    "Escape_Close": false
+  },
+  {
+    "Id": 9,
+    "Sort_Order": 2,
+    "UI_Prefab": "LanguagesDialog",
+    "Pause_Covered_UI": false,
+    "UIGroupId": 2,
+    "Escape_Close": true
+  },
+  {
+    "Id": 10,
+    "Sort_Order": 1,
+    "UI_Prefab": "ToastTips",
+    "Pause_Covered_UI": false,
+    "UIGroupId": 3,
+    "Escape_Close": false
+  }
+]

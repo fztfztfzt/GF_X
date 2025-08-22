@@ -117,7 +117,6 @@
     <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Editor\ResourceAnalyzer\ResourceAnalyzer.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Editor\ResourceCollection\ResourceCollectionConfigPathAttribute.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Editor\ResourceEditor\ResourceEditor.cs" />
-    <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Editor\Inspector\DataTableComponentInspector.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Editor\Inspector\NetworkComponentInspector.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Editor\ResourceBuilder\IBuildEventHandler.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Editor\Misc\ConfigPathAttribute.cs" />
@@ -127,8 +126,8 @@
     <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Editor\Inspector\BaseComponentInspector.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Editor\ResourceEditor\ResourceEditor.ResourceItem.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Editor\ResourcePackBuilder\ResourcePackBuilderController.cs" />
-    <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Editor\ResourceEditor\ResourceEditorController.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Editor\ResourceBuilder\ResourceBuilder.cs" />
+    <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Editor\ResourceEditor\ResourceEditorController.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Editor\Inspector\SoundComponentInspector.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Editor\ResourceAnalyzer\ResourceAnalyzerController.Stamp.cs" />
     <Compile Include="Assets\Plugins\UnityGameFramework\Scripts\Editor\ResourceBuilder\AssetBundleCompressionType.cs" />

@@ -17,7 +17,7 @@ namespace UGF.EditorTools
         public const string UIViewScriptFile = "Assets/AAAGame/Scripts/UI/Core/UIViews.cs";
         public const string UISerializeFieldDir = "Assets/AAAGame/Scripts/UI/UIVariables";//生成UI变量代码目录
         public const string UIItemSerializeFiledDir = "Assets/AAAGame/Scripts/UI/UIItemVariables";
-        public const string UITableExcel = "Core/UITable.xlsx";
+        public const string UITableExcel = "Core/#UITable.xlsx";
         public static string UITableExcelFullPath => UtilityBuiltin.AssetsPath.GetCombinePath(DataTableExcelPath, UITableExcel);
 
         public const string EntityGroupTableExcel = "Core/EntityGroupTable.xlsx";
@@ -51,7 +51,7 @@ namespace UGF.EditorTools
         /// <summary>
         /// 数据表Excel目录
         /// </summary>
-        public static string DataTableExcelPath => UtilityBuiltin.AssetsPath.GetCombinePath(Directory.GetParent(Application.dataPath).FullName, "AAAGameData/DataTables");
+        public static string DataTableExcelPath => UtilityBuiltin.AssetsPath.GetCombinePath(Directory.GetParent(Application.dataPath).FullName, "AAAGameData/DataTables/Datas");
         /// <summary>
         /// 配置表Excel目录
         /// </summary>

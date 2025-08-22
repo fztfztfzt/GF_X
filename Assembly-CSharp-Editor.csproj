@@ -63,81 +63,36 @@
   <ItemGroup>
     <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\Common\EditorToolSettings.cs" />
     <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\Common\EditorScriptableSignleton.cs" />
-    <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\DataTableGenerator\DataTableProcessor.DateTimeProcessor.cs" />
-    <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\DataTableGenerator\DataTableProcessor.Vector3IntArrayProcessor.cs" />
     <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\EditorTools\CompressTool\SubPanel\CompressImageFilePanel.cs" />
-    <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\DataTableGenerator\DataTableProcessor.LongArrayProcessor.cs" />
-    <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\DataTableGenerator\DataTableProcessor.Vector2ArrayProcessor.cs" />
     <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\EditorTools\EditorToolbarExtension.cs" />
     <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\JenkinsBuilder.cs" />
-    <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\DataTableGenerator\DataTableProcessor.UShortProcessor.cs" />
-    <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\DataTableGenerator\DataTableProcessor.Vector4ArrayProcessor.cs" />
-    <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\DataTableGenerator\DataTableProcessor.UIntProcessor.cs" />
-    <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\DataTableGenerator\DataTableProcessor.ColorProcessor.cs" />
     <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\Common\CreateNewScriptListener.cs" />
-    <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\DataTableGenerator\DataTableProcessor.Color32Processor.cs" />
     <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\AssetBuildHandler.cs" />
-    <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\DataTableGenerator\DataTableProcessor.CharProcessor.cs" />
     <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\UI\UIFormBaseInspector.cs" />
-    <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\DataTableGenerator\DataTableProcessor.DecimalProcessor.cs" />
-    <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\DataTableGenerator\DataTableProcessor.SByteProcessor.cs" />
     <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\ResourceRuleEditor\ResourceRuleEditor.cs" />
-    <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\DataTableGenerator\DataTableProcessor.BoolProcessor.cs" />
-    <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\DataTableGenerator\DataTableProcessor.RectProcessor.cs" />
     <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\EditorTools\AotDllsConfigEditor.cs" />
-    <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\DataTableGenerator\DataTableProcessor.DataProcessor.cs" />
     <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\EditorUtilityExtension.cs" />
     <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\EditorTools\CompressTool\CompressToolSubPanel.cs" />
-    <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\DataTableGenerator\DataTableCodeGenerator.cs" />
     <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\GameDataGenerator.cs" />
     <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\Common\GameFrameworkConfigs.cs" />
-    <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\DataTableGenerator\DataTableProcessor.Int4Processor.cs" />
     <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\DataTableUpdater.cs" />
     <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\ResourceRuleEditor\ResourceRuleEditorData.cs" />
     <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\EditorTools\CompressTool\CompressToolEditor.cs" />
     <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\EditorTools\BatchOperateTool\BatchOperateToolEditor.cs" />
-    <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\DataTableGenerator\DataTableProcessor.TypeProcessor.cs" />
-    <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\DataTableGenerator\DataTableProcessor.QuaternionProcessor.cs" />
-    <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\DataTableGenerator\DataTableProcessor.GenericDataProcessor.cs" />
-    <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\DataTableGenerator\DataTableProcessor.Vector3Processor.cs" />
     <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\EditorTools\CompressTool\SubPanel\CompressTexturePanel.cs" />
     <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\Common\RightClickMemus\HierarchyRightClickMenus.DataTable.cs" />
-    <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\DataTableGenerator\DataTableProcessor.Int2DArrayProcessor.cs" />
-    <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\DataTableGenerator\DataTableGenerator.cs" />
-    <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\DataTableGenerator\DataTableProcessor.EnumProcessor.cs" />
-    <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\DataTableGenerator\DataTableProcessor.Vector3ArrayProcessor.cs" />
-    <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\DataTableGenerator\DataTableProcessor.DataProcessorUtility.cs" />
-    <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\DataTableGenerator\DataTableProcessor.Float2DArrayProcessor.cs" />
-    <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\DataTableGenerator\DataTableProcessor.cs" />
     <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\EditorTools\EditorToolMenuAttribute.cs" />
-    <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\DataTableGenerator\DataTableProcessor.DoubleArrayProcessor.cs" />
-    <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\DataTableGenerator\DataTableProcessor.LongProcessor.cs" />
-    <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\DataTableGenerator\DataTableProcessor.Vector2IntProcessor.cs" />
-    <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\DataTableGenerator\DataTableProcessor.Vector4Processor.cs" />
     <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\AppConfigsInspector.cs" />
-    <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\DataTableGenerator\DataTableProcessor.ShortProcessor.cs" />
     <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\EditorTools\EditorToolBase.cs" />
     <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\EditorTools\LocalizationScanner\LocalizationTextScannerEditor.cs" />
-    <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\DataTableGenerator\DataTableProcessor.IntProcessor.cs" />
-    <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\DataTableGenerator\DataTableProcessor.Double2DArrayProcessor.cs" />
-    <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\DataTableGenerator\DataTableProcessor.Vector2Processor.cs" />
     <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\Common\RightClickMemus\RightClickMenuExtension.SpriteAtlasTools.cs" />
-    <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\DataTableGenerator\DataTableProcessor.CommentProcessor.cs" />
-    <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\DataTableGenerator\DataTableProcessor.BoolArrayProcessor.cs" />
-    <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\DataTableGenerator\DataTableProcessor.IdProcessor.cs" />
-    <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\DataTableGenerator\DataTableProcessor.Bool2DArrayProcessor.cs" />
-    <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\DataTableGenerator\DataTableProcessor.Vector2IntArrayProcessor.cs" />
     <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\Common\RightClickMemus\ProjectPanelRightClickExtension.cs" />
     <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\EditorTools\CompressTool\CompressTool.cs" />
     <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\EditorTools\BatchOperateTool\ImageFontCreator.cs" />
     <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\Common\ConstEditor.cs" />
-    <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\DataTableGenerator\DataTableProcessor.IntArrayProcessor.cs" />
-    <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\DataTableGenerator\DataTableProcessor.ULongProcessor.cs" />
-    <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\DataTableGenerator\DataTableProcessor.StringProcessor.cs" />
     <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\EditorTools\CompressTool\SubPanel\CreateAtlasPanel.cs" />
     <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\EditorTools\StripLinkConfigTool.cs" />
     <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\UI\UIItemBaseInspector.cs" />
-    <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\DataTableGenerator\DataTableProcessor.Vector3IntProcessor.cs" />
     <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\Common\AppBuildSettings.cs" />
     <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\ResourceRuleEditor\ResourceRuleEditorUtility.cs" />
     <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\EditorTools\LocalizationScanner\LocalizationTextScanner.cs" />
@@ -146,16 +101,10 @@
     <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\HybridCLRExtensionTool.cs" />
     <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\EditorTools\CompressTool\SubPanel\CreateAtlasVariantPanel.cs" />
     <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\EditorTools\BatchOperateTool\FontReplaceTool.cs" />
-    <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\DataTableGenerator\DataTableProcessor.FloatArrayProcessor.cs" />
     <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\EditorTools\StripLinkConfigEditor.cs" />
     <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\EditorTools\UtilitySubToolBase.cs" />
-    <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\DataTableGenerator\DataTableProcessor.DoubleProcessor.cs" />
-    <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\DataTableGenerator\DataTableProcessor.FloatProcessor.cs" />
-    <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\DataTableGenerator\DataTableProcessor.ByteProcessor.cs" />
     <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\EditorTools\UtilityToolEditorBase.cs" />
     <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\EditorTools\CompressTool\SubPanel\CompressAnimClipsPanel.cs" />
-    <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\DataTableGenerator\DataTableProcessor.Int4ArrayProcessor.cs" />
-    <Compile Include="Assets\AAAGame\ScriptsBuiltin\Editor\DataTableGenerator\DataTableProcessor.StringArrayProcessor.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Library\PackageCache\com.unity.collab-proxy\Lib\Editor\Localization\differences.ja.txt" />
@@ -238,7 +187,6 @@
     <None Include="Library\PackageCache\com.unity.collab-proxy\Lib\Editor\Localization\mergetool.zh-Hans.txt" />
     <None Include="Library\PackageCache\com.unity.collab-proxy\Lib\Editor\Localization\differences.zh-Hant.txt" />
     <None Include="Library\PackageCache\com.unity.collab-proxy\Lib\Editor\Localization\configurehelper.en.txt" />
-    <None Include="Assets\AAAGame\ScriptsBuiltin\Editor\DataTableGenerator\DataTableCodeTemplate\DataTableCodeTemplate.txt" />
     <None Include="Library\PackageCache\com.unity.collab-proxy\Lib\Editor\Localization\semantic.zh-Hant.txt" />
     <None Include="Library\PackageCache\com.unity.collab-proxy\Lib\Editor\Localization\mergetool.ko.txt" />
     <None Include="Library\PackageCache\com.unity.collab-proxy\Lib\Editor\Localization\workspaceserver.ko.txt" />
@@ -1537,6 +1485,10 @@
     <ProjectReference Include="UniTask.csproj">
       <Project>{49739DB4-5100-E825-207C-31AFCC4DBDF5}</Project>
       <Name>UniTask</Name>
+    </ProjectReference>
+    <ProjectReference Include="Luban.Editor.csproj">
+      <Project>{9B5602D1-7127-AB74-BD54-FCBCF680A791}</Project>
+      <Name>Luban.Editor</Name>
     </ProjectReference>
     <ProjectReference Include="UnityGameFramework.Runtime.csproj">
       <Project>{40A9B576-55E8-8DA4-3B0A-AA2D9EA6E9A5}</Project>

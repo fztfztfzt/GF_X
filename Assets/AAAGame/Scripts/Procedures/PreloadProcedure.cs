@@ -9,6 +9,9 @@ using GameFramework;
 using System;
 using GameFramework.Resource;
 using Cysharp.Threading.Tasks;
+using cfg.Core;
+using Luban;
+using System.IO;
 [Obfuz.ObfuzIgnore(Obfuz.ObfuzScope.TypeName)]
 public class PreloadProcedure : ProcedureBase
 {
@@ -23,8 +26,8 @@ public class PreloadProcedure : ProcedureBase
         base.OnEnter(procedureOwner);
         GF.Event.Subscribe(LoadConfigSuccessEventArgs.EventId, OnLoadConfigSuccess);
         GF.Event.Subscribe(LoadConfigFailureEventArgs.EventId, OnLoadConfigFailure);
-        GF.Event.Subscribe(LoadDataTableSuccessEventArgs.EventId, OnLoadDataTableSuccess);
-        GF.Event.Subscribe(LoadDataTableFailureEventArgs.EventId, OnLoadDataTableFailure);
+        //GF.Event.Subscribe(LoadDataTableSuccessEventArgs.EventId, OnLoadDataTableSuccess);
+        //GF.Event.Subscribe(LoadDataTableFailureEventArgs.EventId, OnLoadDataTableFailure);
         GF.Event.Subscribe(LoadDictionarySuccessEventArgs.EventId, OnLoadDicSuccess);
         GF.Event.Subscribe(LoadDictionaryFailureEventArgs.EventId, OnLoadDicFailure);
         GF.BuiltinView.ShowLoadingProgress();
@@ -39,8 +42,8 @@ public class PreloadProcedure : ProcedureBase
     {
         GF.Event.Unsubscribe(LoadConfigSuccessEventArgs.EventId, OnLoadConfigSuccess);
         GF.Event.Unsubscribe(LoadConfigFailureEventArgs.EventId, OnLoadConfigFailure);
-        GF.Event.Unsubscribe(LoadDataTableSuccessEventArgs.EventId, OnLoadDataTableSuccess);
-        GF.Event.Unsubscribe(LoadDataTableFailureEventArgs.EventId, OnLoadDataTableFailure);
+        //GF.Event.Unsubscribe(LoadDataTableSuccessEventArgs.EventId, OnLoadDataTableSuccess);
+        //GF.Event.Unsubscribe(LoadDataTableFailureEventArgs.EventId, OnLoadDataTableFailure);
         GF.Event.Unsubscribe(LoadDictionarySuccessEventArgs.EventId, OnLoadDicSuccess);
         GF.Event.Unsubscribe(LoadDictionaryFailureEventArgs.EventId, OnLoadDicFailure);
         base.OnLeave(procedureOwner, isShutdown);
@@ -78,8 +81,8 @@ public class PreloadProcedure : ProcedureBase
     private void InitGameFrameworkSettings()
     {
         //初始化EntityGroup
-        var entityGroupTb = GF.DataTable.GetDataTable<EntityGroupTable>();
-        foreach (var tb in entityGroupTb.GetAllDataRows())
+        var entityGroupTb = GF.DataTables.TbEntityGroupTable.DataList;// GF.DataTable.GetDataTable<EntityGroupTable>();
+        foreach (var tb in entityGroupTb)
         {
             if (GF.Entity.HasEntityGroup(tb.Name))
             {
@@ -94,8 +97,8 @@ public class PreloadProcedure : ProcedureBase
         }
         Dictionary<string, SoundGroupTable> defaultSoundGroupData = new Dictionary<string, SoundGroupTable>();
         //初始化SoundGroup
-        var soundGroupTb = GF.DataTable.GetDataTable<SoundGroupTable>();
-        foreach (var tb in soundGroupTb.GetAllDataRows())
+        var soundGroupTb = GF.DataTables.TbSoundGroupTable.DataList;// GF.DataTable.GetDataTable<SoundGroupTable>();
+        foreach (var tb in soundGroupTb)
         {
             if (!defaultSoundGroupData.ContainsKey(tb.Name))
             {
@@ -112,8 +115,8 @@ public class PreloadProcedure : ProcedureBase
             GF.Sound.AddSoundGroup(tb.Name, tb.AvoidBeingReplacedBySamePriority, tb.Mute, tb.Volume, tb.SoundAgentCount);
         }
         //初始化UIGroup
-        var uiGroupTb = GF.DataTable.GetDataTable<UIGroupTable>();
-        foreach (var tb in uiGroupTb.GetAllDataRows())
+        var uiGroupTb = GF.DataTables.TbUIGroupTable.DataList; //GF.DataTable.GetDataTable<UIGroupTable>();
+        foreach (var tb in uiGroupTb)
         {
             if (GF.UI.HasUIGroup(tb.Name))
             {
@@ -145,7 +148,8 @@ public class PreloadProcedure : ProcedureBase
         loadedProgress = 0;
         m_DataTablesCount = -1;
         var appConfig = await AppConfigs.GetInstanceSync();
-        totalProgress = appConfig.DataTables.Length + appConfig.Configs.Length + 2;//2是加载多语言和创建框架扩展
+        totalProgress = appConfig.Configs.Length + 2;//2是加载数据表和创建框架扩展
+        //totalProgress = appConfig.DataTables.Length + appConfig.Configs.Length + 2;//2是加载多语言和创建框架扩展
         CreateGFExtension();
     }
     private async void LoadConfigsAndDataTables()
@@ -156,11 +160,22 @@ public class PreloadProcedure : ProcedureBase
         {
             GF.Config.LoadConfig(item, appConfig.LoadFromBytes, this);
         }
-        foreach (var item in appConfig.DataTables)
-        {
-            GF.DataTable.LoadDataTable(item, appConfig.LoadFromBytes, this);
-        }
+        LoadData();
+        InitAndLoadLanguage();
     }
+
+    public void LoadData()
+    {
+        GF.DataTables = new cfg.Tables(LoadByteBuf);
+        loadedProgress++;
+        GF.Log("== load succ==");
+    }
+
+    private ByteBuf LoadByteBuf(string file)
+    {
+        return new ByteBuf(File.ReadAllBytes($"{Application.dataPath}/AAAGame/DataTable/{file}.bytes"));
+    }
+
     private void CreateGFExtension()
     {
         GF.Resource.LoadAsset(UtilityBuiltin.AssetsPath.GetPrefab("Core/GFExtension"), typeof(GameObject), new GameFramework.Resource.LoadAssetCallbacks(OnLoadGFExtensionSuccess, OnLoadGFExtensionFailed));
@@ -179,11 +194,11 @@ public class PreloadProcedure : ProcedureBase
 #endif
         }
         var languageName = language.ToString();
-        var langTb = GF.DataTable.GetDataTable<LanguagesTable>();
-        var langRow = langTb.GetDataRow(row => row.LanguageKey == languageName);
+        var langTb = GF.DataTables.TbLanguagesTable;
+        var langRow = langTb.DataList.Find(row => row.LanguageKey == languageName);
         if (langRow == null)
         {
-            langRow = langTb.MinIdDataRow;
+            langRow = langTb.Get(0);
             language = Enum.Parse<GameFramework.Localization.Language>(langRow.LanguageKey);//不支持的语言默认用英文
         }
         GF.Setting.SetLanguage(language, false);
@@ -227,18 +242,18 @@ public class PreloadProcedure : ProcedureBase
         Log.Info("Load Config Success:{0}", args.ConfigAssetName);
     }
 
-    private void OnLoadDataTableSuccess(object sender, GameEventArgs e)
-    {
-        var args = e as LoadDataTableSuccessEventArgs;
-        if (args.UserData != this) return;
-        loadedProgress++;
-        m_DataTablesCount--;
-        Log.Info("Load DataTable Success:{0}", args.DataTableAssetName);
-        if (m_DataTablesCount == 0)
-        {
-            InitAndLoadLanguage();
-        }
-    }
+    //private void OnLoadDataTableSuccess(object sender, GameEventArgs e)
+    //{
+    //    var args = e as LoadDataTableSuccessEventArgs;
+    //    if (args.UserData != this) return;
+    //    loadedProgress++;
+    //    m_DataTablesCount--;
+    //    Log.Info("Load DataTable Success:{0}", args.DataTableAssetName);
+    //    if (m_DataTablesCount == 0)
+    //    {
+    //        InitAndLoadLanguage();
+    //    }
+    //}
 
     private void OnLoadDicFailure(object sender, GameEventArgs e)
     {
@@ -248,13 +263,13 @@ public class PreloadProcedure : ProcedureBase
         GF.LogError($"Load Dictionary Failed:{args.ErrorMessage}");
     }
 
-    private void OnLoadDataTableFailure(object sender, GameEventArgs e)
-    {
-        var args = e as LoadDataTableFailureEventArgs;
-        if (args.UserData != this) return;
+    //private void OnLoadDataTableFailure(object sender, GameEventArgs e)
+    //{
+    //    var args = e as LoadDataTableFailureEventArgs;
+    //    if (args.UserData != this) return;
 
-        GF.LogError($"Load DataTable Failed:{args.ErrorMessage}");
-    }
+    //    GF.LogError($"Load DataTable Failed:{args.ErrorMessage}");
+    //}
 
     private void OnLoadConfigFailure(object sender, GameEventArgs e)
     {

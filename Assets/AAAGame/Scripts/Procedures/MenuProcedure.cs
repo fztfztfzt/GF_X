@@ -78,9 +78,9 @@ public class MenuProcedure : ProcedureBase
         menuUIFormId = GF.UI.OpenUIForm(UIViews.MenuUIForm);
 
         //动态创建关卡
-        var lvTb = GF.DataTable.GetDataTable<LevelTable>();
+        var lvTb = GF.DataTables.TbLevelTable;
         var playerMd = GF.DataModel.GetOrCreate<PlayerDataModel>();
-        var lvRow = lvTb.GetDataRow(playerMd.LevelId);
+        var lvRow = lvTb.Get(playerMd.LevelId);
 
         var lvParams = EntityParams.Create(Vector3.zero, Vector3.zero, Vector3.one);
         lvParams.Set(LevelEntity.P_LevelData, lvRow);

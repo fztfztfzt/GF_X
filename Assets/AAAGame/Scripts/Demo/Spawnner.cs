@@ -1,4 +1,5 @@
-﻿using Cysharp.Threading.Tasks;
+﻿using cfg;
+using Cysharp.Threading.Tasks;
 using GameFramework;
 using System.Collections.Generic;
 using UnityEngine;
@@ -22,8 +23,8 @@ public class Spawnner : MonoBehaviour
     private void Start()
     {
         InitValue();
-        var combatUnitTb = GF.DataTable.GetDataTable<CombatUnitTable>();
-        m_CombatUnitRow = combatUnitTb.GetDataRow(m_CombatUnitId);
+        var combatUnitTb = GF.DataTables.TbCombatUnitTable;
+        m_CombatUnitRow = combatUnitTb.Get(m_CombatUnitId);
     }
     private void InitValue()
     {

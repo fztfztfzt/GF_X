@@ -67,12 +67,12 @@ public class CameraController : MonoBehaviour
 
     internal void SetCameraView(int viewId, bool smooth = true)
     {
-        var camTb = GF.DataTable.GetDataTable<CameraViewTable>();
-        if (!camTb.HasDataRow(viewId))
+        var camTb = GF.DataTables.TbCameraViewTable;
+        if (!camTb.DataMap.ContainsKey(viewId))
         {
             return;
         }
-        var camRow = camTb.GetDataRow(viewId);
+        var camRow = camTb.Get(viewId);
         initOffset = camRow.FollowOffset;
         SwitchCameraView(camRow.FollowOffset, camRow.AimOffset, smooth);
     }

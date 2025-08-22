@@ -165,7 +165,7 @@ namespace UGF.EditorTools
                             }
                             EditorGUILayout.EndHorizontal();
                         }
-                        if (this.CfgType == GameDataType.DataTable || this.CfgType == GameDataType.Config)
+                        if (this.CfgType == GameDataType.Config)
                         {
                             EditorGUILayout.BeginHorizontal("box");
                             {
@@ -194,7 +194,7 @@ namespace UGF.EditorTools
                         GameDataGenerator.RefreshAllConfig(GameDataGenerator.GameDataExcelRelative2FullPath(CfgType, GetGameDataList()));
                         break;
                     case GameDataType.Language:
-                        GameDataGenerator.RefreshAllLanguage(GameDataGenerator.GameDataExcelRelative2FullPath(CfgType, GetGameDataList()));
+                        //GameDataGenerator.RefreshAllLanguage(GameDataGenerator.GameDataExcelRelative2FullPath(CfgType, GetGameDataList()));
                         break;
                 }
             }
@@ -216,31 +216,9 @@ namespace UGF.EditorTools
             {
                 switch (this.CfgType)
                 {
-                    case GameDataType.DataTable:
-                        CreateDataTableExcel(newExcelName);
-                        break;
                     case GameDataType.Config:
                         CreateConfigExcel(newExcelName);
                         break;
-                }
-            }
-            private void CreateDataTableExcel(string v)
-            {
-                if (string.IsNullOrWhiteSpace(v))
-                {
-                    return;
-                }
-                var excelPath = UtilityBuiltin.AssetsPath.GetCombinePath(excelDir, v + ".xlsx");
-                if (File.Exists(excelPath))
-                {
-                    Debug.LogWarning($"创建DataTable失败, 文件已存在:{excelPath}");
-                    return;
-                }
-                if (GameDataGenerator.CreateDataTableExcel(excelPath))
-                {
-                    Reload();
-                    EditorUtility.RevealInFinder(excelPath);
-                    GUIUtility.ExitGUI();
                 }
             }
             private void CreateConfigExcel(string v)

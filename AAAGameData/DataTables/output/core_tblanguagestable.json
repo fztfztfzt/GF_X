@@ -1,0 +1,37 @@
+[
+  {
+    "ID": 1,
+    "Language_Key": "ChineseSimplified",
+    "Asset_Name": "ChineseSimplified",
+    "Language_Display": "中文(简体)",
+    "Language_Icon": "UI/Flags/Icon_Flag_chn.png"
+  },
+  {
+    "ID": 2,
+    "Language_Key": "ChineseTraditional",
+    "Asset_Name": "ChineseTraditional",
+    "Language_Display": "中文(繁體)",
+    "Language_Icon": "UI/Flags/Icon_Flag_chn.png"
+  },
+  {
+    "ID": 3,
+    "Language_Key": "English",
+    "Asset_Name": "English",
+    "Language_Display": "English",
+    "Language_Icon": "UI/Flags/Icon_Flag_eng.png"
+  },
+  {
+    "ID": 4,
+    "Language_Key": "Japanese",
+    "Asset_Name": "Japanese",
+    "Language_Display": "にほんご",
+    "Language_Icon": "UI/Flags/Icon_Flag_jpn.png"
+  },
+  {
+    "ID": 5,
+    "Language_Key": "Korean",
+    "Asset_Name": "Korean",
+    "Language_Display": "한국어",
+    "Language_Icon": "UI/Flags/Icon_Flag_kor.png"
+  }
+]

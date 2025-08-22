@@ -10,7 +10,6 @@ public class GFBuiltin : MonoBehaviour
     public static BaseComponent Base { get; private set; }
     public static ConfigComponent Config { get; private set; }
     public static DataNodeComponent DataNode { get; private set; }
-    public static DataTableComponent DataTable { get; private set; }
     public static DebuggerComponent Debugger { get; private set; }
     public static DownloadComponent Download { get; private set; }
     public static EntityComponent Entity { get; private set; }
@@ -54,7 +53,6 @@ public class GFBuiltin : MonoBehaviour
         GFBuiltin.Base = GameEntry.GetComponent<BaseComponent>();
         GFBuiltin.Config = GameEntry.GetComponent<ConfigComponent>();
         GFBuiltin.DataNode = GameEntry.GetComponent<DataNodeComponent>();
-        GFBuiltin.DataTable = GameEntry.GetComponent<DataTableComponent>();
         GFBuiltin.Debugger = GameEntry.GetComponent<DebuggerComponent>();
         GFBuiltin.Download = GameEntry.GetComponent<DownloadComponent>();
         GFBuiltin.Entity = GameEntry.GetComponent<EntityComponent>();

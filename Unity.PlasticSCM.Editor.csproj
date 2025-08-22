@@ -146,8 +146,8 @@
     <Compile Include="Library\PackageCache\com.unity.collab-proxy\Editor\UI\Tree\TreeHeaderColumns.cs" />
     <Compile Include="Library\PackageCache\com.unity.collab-proxy\Editor\Views\History\HistorySelection.cs" />
     <Compile Include="Library\PackageCache\com.unity.collab-proxy\Editor\_Deprecated\WebApi\OrganizationCredentials.cs" />
-    <Compile Include="Library\PackageCache\com.unity.collab-proxy\Editor\AssetsUtils\ProjectPath.cs" />
     <Compile Include="Library\PackageCache\com.unity.collab-proxy\Editor\Views\Merge\Gluon\IncomingChangesTab.cs" />
+    <Compile Include="Library\PackageCache\com.unity.collab-proxy\Editor\AssetsUtils\ProjectPath.cs" />
     <Compile Include="Library\PackageCache\com.unity.collab-proxy\Editor\UI\DrawActionToolbar.cs" />
     <Compile Include="Library\PackageCache\com.unity.collab-proxy\Editor\Views\PendingChanges\Dialogs\CreateChangelistDialog.cs" />
     <Compile Include="Library\PackageCache\com.unity.collab-proxy\Editor\Hub\Operations\CreateWorkspace.cs" />

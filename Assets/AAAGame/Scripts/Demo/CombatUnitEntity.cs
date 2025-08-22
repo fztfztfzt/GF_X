@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using cfg;
+using UnityEngine;
 using UnityGameFramework.Runtime;
 
 /// <summary>

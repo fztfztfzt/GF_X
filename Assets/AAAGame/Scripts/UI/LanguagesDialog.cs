@@ -17,7 +17,7 @@ public partial class LanguagesDialog : UIFormBase
     }
     void RefreshList()
     {
-        var langTb = GF.DataTable.GetDataTable<LanguagesTable>();
+        var langTb = GF.DataTables.TbLanguagesTable.DataList;
         foreach (var lang in langTb)
         {
             var item = this.SpawnItem<UIItemObject>(varLanguageToggle, varToggleGroup.transform);

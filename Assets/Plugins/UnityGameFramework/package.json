@@ -20,7 +20,8 @@
     "com.unity.modules.audio": "1.0.0",
     "com.unity.modules.imgui": "1.0.0",
     "com.unity.modules.jsonserialize": "1.0.0",
-    "com.unity.modules.unitywebrequest": "1.0.0"
+    "com.unity.modules.unitywebrequest": "1.0.0",
+    "com.code-philosophy.luban":"https://gitee.com/focus-creative-games/luban_unity.git"
   },
   "repository": {
     "type": "git",

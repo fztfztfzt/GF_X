@@ -1,3 +1,4 @@
+using cfg;
 using GameFramework;
 using System;
 using UnityEngine;
@@ -11,6 +12,8 @@ public class GF : GFBuiltin
     //public static ADComponent AD { get; private set; }
 
     public static StaticUIComponent StaticUI { get; private set; } //无需异步加载的, 通用UI
+
+    public static Tables DataTables;
 
     private void Start()
     {
